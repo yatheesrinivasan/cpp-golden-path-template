@@ -1,6 +1,6 @@
 # Illustrative toolchain file for an ARM Cortex-M4 target (not used by CI today).
 # Shows how a cross target plugs into the Golden Path: one toolchain file + one preset
-# + one toolchain image that contains arm-none-eabi-gcc. See factory-ci docs/embedded-extension.md.
+# + one toolchain image that contains arm-none-eabi-gcc. See factory-ci docs/design.md.
 set(CMAKE_SYSTEM_NAME Generic)
 set(CMAKE_SYSTEM_PROCESSOR arm)
 
