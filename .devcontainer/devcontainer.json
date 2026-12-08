@@ -1,0 +1,24 @@
+{
+  "name": "Golden Path C/C++",
+  // Same pinned image as build.toolchainImage in factory.yaml (Dev = CI).
+  "image": "ghcr.io/yatheesrinivasan/factory-toolchain:1.0.0",
+  "remoteUser": "root",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cmake-tools",
+        "ms-vscode.cpptools",
+        "GitHub.copilot",
+        "github.vscode-github-actions",
+        "redhat.vscode-yaml"
+      ],
+      "settings": {
+        "cmake.useCMakePresets": "always",
+        "cmake.configureOnOpen": true,
+        "C_Cpp.default.compileCommands": "${workspaceFolder}/build/dev/compile_commands.json"
+      }
+    }
+  },
+  // First open = first green build: configure, build and run the tests.
+  "postCreateCommand": "cmake --workflow --preset dev"
+}

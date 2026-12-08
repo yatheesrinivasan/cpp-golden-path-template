@@ -1,0 +1,94 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "dev",
+      "displayName": "Local development (Debug, default compiler)",
+      "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "ci-gcc-debug",
+      "displayName": "CI: GCC Debug, warnings as errors",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "RINGBUF_WARNINGS_AS_ERRORS": "ON"
+      }
+    },
+    {
+      "name": "ci-clang-release",
+      "displayName": "CI: Clang Release, warnings as errors",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_BUILD_TYPE": "Release",
+        "RINGBUF_WARNINGS_AS_ERRORS": "ON"
+      }
+    },
+    {
+      "name": "ci-gcc-asan",
+      "displayName": "CI: GCC with Address/UB sanitizers (opt-in, add to factory.yaml)",
+      "inherits": "ci-gcc-debug",
+      "cacheVariables": {
+        "CMAKE_C_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer",
+        "CMAKE_EXE_LINKER_FLAGS": "-fsanitize=address,undefined"
+      }
+    },
+    {
+      "name": "cross-arm-cortex-m4",
+      "displayName": "Illustrative cross build (needs an arm-none-eabi toolchain image)",
+      "inherits": "base",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/arm-none-eabi-cortex-m4.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "MinSizeRel",
+        "RINGBUF_BUILD_TESTS": "OFF",
+        "RINGBUF_WARNINGS_AS_ERRORS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "dev", "configurePreset": "dev" },
+    { "name": "ci-gcc-debug", "configurePreset": "ci-gcc-debug" },
+    { "name": "ci-clang-release", "configurePreset": "ci-clang-release" },
+    { "name": "ci-gcc-asan", "configurePreset": "ci-gcc-asan" },
+    { "name": "cross-arm-cortex-m4", "configurePreset": "cross-arm-cortex-m4" }
+  ],
+  "testPresets": [
+    {
+      "name": "test-base",
+      "hidden": true,
+      "output": { "outputOnFailure": true },
+      "execution": { "noTestsAction": "error", "stopOnFailure": false }
+    },
+    { "name": "dev", "inherits": "test-base", "configurePreset": "dev" },
+    { "name": "ci-gcc-debug", "inherits": "test-base", "configurePreset": "ci-gcc-debug" },
+    { "name": "ci-clang-release", "inherits": "test-base", "configurePreset": "ci-clang-release" },
+    { "name": "ci-gcc-asan", "inherits": "test-base", "configurePreset": "ci-gcc-asan" }
+  ],
+  "workflowPresets": [
+    {
+      "name": "dev",
+      "displayName": "Configure + build + test in one command",
+      "steps": [
+        { "type": "configure", "name": "dev" },
+        { "type": "build", "name": "dev" },
+        { "type": "test", "name": "dev" }
+      ]
+    }
+  ]
+}

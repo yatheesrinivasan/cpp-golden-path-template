@@ -1,0 +1,38 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Golden Path configuration: the ONLY CI file a team normally edits.
+# The pipeline logic lives in factory-ci; this file says WHAT to build.
+# Reference: https://github.com/yatheesrinivasan/factory-ci/blob/v1/actions/common/parse-factory-config/README.md
+# Validate locally:  python3 <factory-ci clone>/actions/common/parse-factory-config/parse_config.py factory.yaml
+# ─────────────────────────────────────────────────────────────────────────────
+version: 1
+
+project:
+  name: ringbuf
+
+build:
+  # One CI matrix leg per CMake preset (defined in CMakePresets.json).
+  # Add "ci-gcc-asan" here to turn on sanitizers; no workflow change needed.
+  presets:
+    - ci-gcc-debug
+    - ci-clang-release
+  # Same image as .devcontainer/devcontainer.json → identical toolchain locally and in CI.
+  # Set to "" to build directly on the runner host instead.
+  toolchainImage: ghcr.io/yatheesrinivasan/factory-toolchain:1.0.0
+
+test:
+  enabled: true
+  timeoutSeconds: 120
+
+staticAnalysis:
+  enabled: true
+  paths: [src]
+  includeDirs: [include]
+  std: c11
+
+artifacts:
+  # Globs relative to the project root; "{preset}" = the current matrix leg.
+  # Uploaded together with junit.xml and build-info.json.
+  paths:
+    - build/{preset}/libringbuf.a
+    - build/{preset}/compile_commands.json
+  retentionDays: 14

@@ -1,0 +1,7 @@
+build/
+.factory/
+.factory-out/
+.cache/
+.vscode/*
+!.vscode/extensions.json
+*.swp
