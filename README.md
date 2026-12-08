@@ -1,5 +1,7 @@
 # C/C++ Golden Path template
 
+> 📋 Reviewers: the assignment's submission summary and CI evidence are in [factory-ci/docs/submission](https://github.com/yatheesrinivasan/factory-ci/blob/main/docs/submission/README.md). Failing-test demo: [PR #1](https://github.com/yatheesrinivasan/cpp-golden-path-template/pull/1).
+
 The standard starting point for a C/C++ component. It gives you a sensible layout, a CMake build, unit tests and CI that works on the first push. The CI pipeline is **not copied** into your repo; it comes from the versioned platform [`factory-ci`](https://github.com/yatheesrinivasan/factory-ci).
 
 ```text
