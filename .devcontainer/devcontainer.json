@@ -1,7 +1,7 @@
 {
   "name": "Golden Path C/C++",
   // Same pinned image as build.toolchainImage in factory.yaml (Dev = CI).
-  "image": "ghcr.io/yatheesrinivasan/factory-toolchain:1.0.0",
+  "image": "ghcr.io/yatheesrinivasan/factory-toolchain:1.1.0",
   "remoteUser": "root",
   "customizations": {
     "vscode": {

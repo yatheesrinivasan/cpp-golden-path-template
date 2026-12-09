@@ -11,7 +11,7 @@ build:
     - ci-gcc-debug
     - ci-clang-release
   # Same image as the dev container; "" builds directly on the runner.
-  toolchainImage: ghcr.io/yatheesrinivasan/factory-toolchain:1.0.0
+  toolchainImage: ghcr.io/yatheesrinivasan/factory-toolchain:1.1.0
 
 test:
   enabled: true

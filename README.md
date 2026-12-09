@@ -22,7 +22,7 @@ Either:
 - **Docker**, optionally with VS Code and the Dev Containers extension (works on Windows, macOS, Linux), or
 - **Linux/WSL2** with CMake ≥ 3.25, Ninja, GCC ≥ 11 or Clang ≥ 14, and Python 3.
 
-The first build downloads GoogleTest from GitHub.
+Inside the toolchain image (dev container or Docker) GoogleTest is preinstalled and the build needs no internet access. With a native toolchain, the first build downloads GoogleTest from GitHub.
 
 ## Create a project
 
@@ -45,7 +45,7 @@ cmake --workflow --preset dev            # configure, build and run the tests
 Without a local toolchain:
 
 ```bash
-docker run --rm -v "$PWD:/src" -w /src ghcr.io/yatheesrinivasan/factory-toolchain:1.0.0 cmake --workflow --preset dev
+docker run --rm -v "$PWD:/src" -w /src ghcr.io/yatheesrinivasan/factory-toolchain:1.1.0 cmake --workflow --preset dev
 ```
 
 In VS Code, **Reopen in Container**; the first build and test run start automatically.
