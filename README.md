@@ -14,6 +14,7 @@ factory.yaml                 what CI builds (presets, analysis, artifacts)
 .github/workflows/ci.yml     calls the shared pipeline
 .devcontainer/               VS Code dev container, same image as CI
 scripts/init_project.py      renames the sample component
+requirements.yaml            requirements; CI links each one to the tests that verify it
 ```
 
 ## Prerequisites
@@ -70,6 +71,7 @@ Change `factory.yaml`; the workflow file stays as it is.
 | add a build variant | add a configure/build/test preset with the same name to `CMakePresets.json` and list it in `factory.yaml` |
 | build on the runner instead of the container | `build.toolchainImage: ""` |
 | analyse more folders | `staticAnalysis.paths: [src, app]` |
+| trace a new requirement | add `REQ-RB-008: …` to `requirements.yaml` and put `ReqRb008` in the name of the test that verifies it |
 | run an extra command after the build | in `ci.yml`: `with: { post_build: "size $FACTORY_BUILD_DIR/app" }` |
 
 All `factory.yaml` options are listed in the [factory-ci README](https://github.com/yatheesrinivasan/factory-ci#factoryyaml).

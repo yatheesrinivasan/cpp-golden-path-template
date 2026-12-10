@@ -29,3 +29,7 @@ artifacts:
     - build/{preset}/libringbuf.a
     - build/{preset}/compile_commands.json
   retentionDays: 14
+
+traceability:
+  # Requirements file; CI links each requirement to the tests that verify it.
+  requirements: requirements.yaml

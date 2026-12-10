@@ -17,14 +17,14 @@ protected:
     ringbuf_t rb_{};
 };
 
-TEST_F(RingBufTest, StartsEmpty)
+TEST_F(RingBufTest, ReqRb001StartsEmpty)
 {
     EXPECT_TRUE(ringbuf_is_empty(&rb_));
     EXPECT_FALSE(ringbuf_is_full(&rb_));
     EXPECT_EQ(ringbuf_count(&rb_), 0U);
 }
 
-TEST_F(RingBufTest, PreservesFifoOrder)
+TEST_F(RingBufTest, ReqRb002PreservesFifoOrder)
 {
     for (std::uint8_t v : {10, 20, 30}) {
         ASSERT_EQ(ringbuf_push(&rb_, v), RINGBUF_OK);
@@ -37,7 +37,7 @@ TEST_F(RingBufTest, PreservesFifoOrder)
     EXPECT_TRUE(ringbuf_is_empty(&rb_));
 }
 
-TEST_F(RingBufTest, RejectsPushWhenFullWithoutOverwriting)
+TEST_F(RingBufTest, ReqRb003RejectsPushWhenFullWithoutOverwriting)
 {
     for (std::uint8_t v = 1U; v <= kCapacity; ++v) {
         ASSERT_EQ(ringbuf_push(&rb_, v), RINGBUF_OK);
@@ -50,7 +50,7 @@ TEST_F(RingBufTest, RejectsPushWhenFullWithoutOverwriting)
     EXPECT_EQ(out, 1U) << "oldest element must survive a rejected push";
 }
 
-TEST_F(RingBufTest, WrapsAroundTheEndOfStorage)
+TEST_F(RingBufTest, ReqRb004WrapsAroundTheEndOfStorage)
 {
     std::uint8_t out = 0U;
     // Advance head/tail past the end several times.
@@ -62,7 +62,7 @@ TEST_F(RingBufTest, WrapsAroundTheEndOfStorage)
     EXPECT_TRUE(ringbuf_is_empty(&rb_));
 }
 
-TEST_F(RingBufTest, PopAndPeekOnEmptyReportError)
+TEST_F(RingBufTest, ReqRb005PopAndPeekOnEmptyReportError)
 {
     std::uint8_t out = 0xAAU;
     EXPECT_EQ(ringbuf_pop(&rb_, &out), RINGBUF_ERR_EMPTY);
@@ -70,14 +70,14 @@ TEST_F(RingBufTest, PopAndPeekOnEmptyReportError)
     EXPECT_EQ(out, 0xAAU) << "output must be untouched on error";
 }
 
-TEST_F(RingBufTest, ResetDiscardsContent)
+TEST_F(RingBufTest, ReqRb006ResetDiscardsContent)
 {
     ASSERT_EQ(ringbuf_push(&rb_, 1U), RINGBUF_OK);
     ringbuf_reset(&rb_);
     EXPECT_TRUE(ringbuf_is_empty(&rb_));
 }
 
-TEST(RingBufArgs, RejectsInvalidArguments)
+TEST(RingBufArgs, ReqRb007RejectsInvalidArguments)
 {
     ringbuf_t rb{};
     std::uint8_t storage[2] = {0U, 0U};

@@ -1,0 +1,10 @@
+# Requirements for the ring buffer, one per line: "ID: requirement".
+# A test verifies a requirement when its name contains the ID (REQ-RB-003 → ReqRb003...).
+# CI lists every requirement with its tests and result in build-info.json and the run summary.
+REQ-RB-001: A new buffer is empty
+REQ-RB-002: Bytes are read back in the order they were written
+REQ-RB-003: A push to a full buffer is rejected and keeps the stored data
+REQ-RB-004: The buffer wraps around the end of its storage
+REQ-RB-005: Reading from an empty buffer returns an error and leaves the output unchanged
+REQ-RB-006: Reset discards all stored data
+REQ-RB-007: Invalid arguments are rejected with an error code
