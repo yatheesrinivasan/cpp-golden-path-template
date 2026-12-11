@@ -21,7 +21,7 @@ requirements.yaml            requirements; CI links each one to the tests that v
 
 Either:
 - **Docker**, optionally with VS Code and the Dev Containers extension (works on Windows, macOS, Linux), or
-- **Linux/WSL2** with CMake ≥ 3.25, Ninja, GCC ≥ 11 or Clang ≥ 14, and Python 3.
+- **Linux/WSL2** with CMake 3.25+, Ninja, GCC 11+ or Clang 14+, and Python 3.
 
 Inside the toolchain image (dev container or Docker) GoogleTest is preinstalled and the build needs no internet access. With a native toolchain, the first build downloads GoogleTest from GitHub.
 
@@ -65,13 +65,13 @@ CI runs on pull requests, pushes to `main`, and manually (`workflow_dispatch`). 
 
 Change `factory.yaml`; the workflow file stays as it is.
 
-| To… | Do |
+| Task | How |
 |---|---|
 | add sanitizers | add `ci-gcc-asan` to `build.presets` |
 | add a build variant | add a configure/build/test preset with the same name to `CMakePresets.json` and list it in `factory.yaml` |
 | build on the runner instead of the container | `build.toolchainImage: ""` |
 | analyse more folders | `staticAnalysis.paths: [src, app]` |
-| trace a new requirement | add `REQ-RB-008: …` to `requirements.yaml` and put `ReqRb008` in the name of the test that verifies it |
+| trace a new requirement | add `REQ-RB-008: ...` to `requirements.yaml` and put `ReqRb008` in the name of the test that verifies it |
 | run an extra command after the build | in `ci.yml`: `with: { post_build: "size $FACTORY_BUILD_DIR/app" }` |
 
 All `factory.yaml` options are listed in the [factory-ci README](https://github.com/yatheesrinivasan/factory-ci#factoryyaml).
@@ -111,7 +111,7 @@ What's still needed: Docker (or a native toolchain), GitHub access, and network 
 | Problem | Fix |
 |---|---|
 | `Could not read presets` | CMake is older than 3.25; use the container |
-| `Preset … must use binaryDir …` in CI | keep `binaryDir` as `${sourceDir}/build/${presetName}` |
+| `Preset ... must use binaryDir ...` in CI | keep `binaryDir` as `${sourceDir}/build/${presetName}` |
 | `factory.yaml: test.enabeld: unknown key` | fix the typo; the error lists the allowed keys |
 | `No tests were found` | keep `enable_testing()` and `gtest_discover_tests` |
 | Image pull `denied` in CI | check that `build.toolchainImage` exists and is public |
