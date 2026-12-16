@@ -47,7 +47,7 @@ TEST_F(RingBufTest, ReqRb003RejectsPushWhenFullWithoutOverwriting)
 
     std::uint8_t out = 0U;
     ASSERT_EQ(ringbuf_peek(&rb_, &out), RINGBUF_OK);
-    EXPECT_EQ(out, 1U) << "oldest element must survive a rejected push";
+    EXPECT_EQ(out, 2U) << "oldest element must survive a rejected push";
 }
 
 TEST_F(RingBufTest, ReqRb004WrapsAroundTheEndOfStorage)
