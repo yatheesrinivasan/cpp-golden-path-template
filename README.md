@@ -122,3 +122,5 @@ What's still needed: Docker (or a native toolchain), GitHub access, and network 
 - Only host builds run in CI. The `cross-arm-cortex-m4` preset shows how a target build would be added and needs an ARM toolchain image.
 - There is no coverage gate yet.
 - cppcheck stands in for a MISRA checker.
+
+<!-- live demo -->
